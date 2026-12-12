@@ -1,0 +1,162 @@
+[gd_scene format=4 uid="uid://stupkj4na5rp"]
+
+[ext_resource type="Script" uid="uid://fnqbmgdynt14" path="res://scripts/the_bar.gd" id="1_yydua"]
+[ext_resource type="Texture2D" uid="uid://btuow1yic2ek2" path="res://art/characters/bartender.png" id="3_5samq"]
+[ext_resource type="Texture2D" uid="uid://mhc8mvgpl0la" path="res://art/BAR/table.png" id="4_cr4i2"]
+[ext_resource type="Texture2D" uid="uid://du3jnt7q41lkl" path="res://art/characters/strangeman.png" id="5_yydua"]
+[ext_resource type="Texture2D" uid="uid://dfn3f4b0uruw1" path="res://art/BAR/bar.png" id="6_5samq"]
+[ext_resource type="Texture2D" uid="uid://ce3fk7n4fiyfx" path="res://art/BAR/stool.png" id="6_cr4i2"]
+[ext_resource type="PackedScene" uid="uid://bgdtsxo1tfsdh" path="res://scenes/player.tscn" id="6_yydua"]
+[ext_resource type="PackedScene" uid="uid://dkcjfp8f5ia6e" path="res://scenes/dialogue_area_detector.tscn" id="7_cr4i2"]
+[ext_resource type="AudioStream" uid="uid://b5w8b4xq1dujl" path="res://art/music/bar_music.ogg" id="9_mjdam"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y26ic"]
+atlas = ExtResource("3_5samq")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yc6wt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y26ic")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qh3yc"]
+size = Vector2(14, 16.333334)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yopre"]
+size = Vector2(116, 26.26413)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yydua"]
+texture = ExtResource("6_cr4i2")
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4.136751, -8, -4.6763268, 1.6187286, -5.036044, 8, -0.8992939, 8, 0.17985916, 1.6187286, 1.2590103, -6.115196, 5.2159023, -5.935337, 5.75548, 8, 8, 8, 8, -8)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, -8, 1.2590122, -8, 8, -4.4964685, 8, -5.2159033, -4.856185, -1.6187286, -4.4964676, 0, 8, 5.75548, 8, 3.5971737, -0.71943474, 2.877739, -8, -2.1583042, -8)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 8, -8, -3.5971737, -0.35971832, -2.5180216, 6.2950554, -0.17985725, 5.036045, 8)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5.2159033, 8, -8, 1.6187286, -0.35971832, -2.5180216, 8, -3.7770329, 8, 8)
+
+[sub_resource type="TileSet" id="TileSet_vwd6b"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_yydua")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5nccd"]
+size = Vector2(8, 182.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yc6wt"]
+size = Vector2(327.5, 22.75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_je5ks"]
+size = Vector2(34, 50)
+
+[node name="THE_BAR" type="Node2D" unique_id=899851662 node_paths=PackedStringArray("interactable_area")]
+script = ExtResource("1_yydua")
+interactable_area = [NodePath("BOARD_DETECT"), NodePath("DOOR_DETECT"), NodePath("BARKEEP_DETECT"), NodePath("WHOM_DETECT"), NodePath("Arcade_machine")]
+
+[node name="barkeep_sprites" type="AnimatedSprite2D" parent="." unique_id=1872363757]
+position = Vector2(70, 41)
+scale = Vector2(2.7, 2.7)
+sprite_frames = SubResource("SpriteFrames_yc6wt")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="barkeep_sprites" unique_id=62867033]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="barkeep_sprites/StaticBody2D" unique_id=696596135]
+position = Vector2(1, 0.16666603)
+shape = SubResource("RectangleShape2D_qh3yc")
+
+[node name="table_sprite" type="Sprite2D" parent="." unique_id=542679006]
+z_index = 50
+position = Vector2(60, 73.5)
+scale = Vector2(1, 1.1041666)
+texture = ExtResource("4_cr4i2")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="table_sprite" unique_id=151669748]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="table_sprite/StaticBody2D" unique_id=176253561]
+position = Vector2(-2, 10.867912)
+shape = SubResource("RectangleShape2D_yopre")
+
+[node name="whom_sprites" type="Sprite2D" parent="." unique_id=1280369607]
+position = Vector2(240, 40)
+scale = Vector2(2.3125, 2.609375)
+texture = ExtResource("5_yydua")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=273419895]
+position = Vector2(160, 90)
+zoom = Vector2(4, 4)
+
+[node name="BAR_SPRITE" type="Sprite2D" parent="." unique_id=57467165]
+z_index = -1
+position = Vector2(160, 90)
+texture = ExtResource("6_5samq")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1188670582]
+z_index = 51
+tile_map_data = PackedByteArray("AAABAAUAAAAAAAAAAAABAAYAAAAAAAEAAAACAAUAAAABAAAAAAACAAYAAAABAAEAAAAEAAUAAAAAAAAAAAAEAAYAAAAAAAEAAAAFAAUAAAABAAAAAAAFAAYAAAABAAEAAAAIAAQAAAAAAAAAAAAIAAUAAAAAAAEAAAAJAAQAAAABAAAAAAAJAAUAAAABAAEAAAA=")
+tile_set = SubResource("TileSet_vwd6b")
+
+[node name="player" parent="." unique_id=305647580 instance=ExtResource("6_yydua")]
+z_index = 40
+position = Vector2(197, 78.99999)
+scale = Vector2(2.8, 2.8)
+
+[node name="border_left" type="StaticBody2D" parent="." unique_id=1057613378]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="border_left" unique_id=952913749]
+position = Vector2(3.5, 89.5)
+shape = SubResource("RectangleShape2D_5nccd")
+
+[node name="border_right" type="StaticBody2D" parent="." unique_id=156244572]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="border_right" unique_id=1667066645]
+position = Vector2(316, 88.75)
+shape = SubResource("RectangleShape2D_5nccd")
+
+[node name="border_top" type="StaticBody2D" parent="." unique_id=418082490]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="border_top" unique_id=2680641]
+position = Vector2(156.5, 5.625)
+shape = SubResource("RectangleShape2D_yc6wt")
+
+[node name="border_bottom" type="StaticBody2D" parent="." unique_id=467646076]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="border_bottom" unique_id=12652611]
+position = Vector2(162.75, 182.75)
+shape = SubResource("RectangleShape2D_yc6wt")
+
+[node name="BOARD_DETECT" parent="." unique_id=261514058 instance=ExtResource("7_cr4i2")]
+position = Vector2(200, 19)
+scale = Vector2(1.24, 1.115)
+
+[node name="DOOR_DETECT" parent="." unique_id=1626111640 instance=ExtResource("7_cr4i2")]
+position = Vector2(309, 140)
+scale = Vector2(1, 1.515)
+
+[node name="BARKEEP_DETECT" parent="." unique_id=1858459712 instance=ExtResource("7_cr4i2")]
+position = Vector2(81, 47.000004)
+scale = Vector2(5.67, 2.995)
+
+[node name="WHOM_DETECT" parent="." unique_id=261026598 instance=ExtResource("7_cr4i2")]
+position = Vector2(238, 40)
+scale = Vector2(1.5, 2)
+
+[node name="Arcade_machine" type="Area2D" parent="." unique_id=751197051]
+position = Vector2(-1, -2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arcade_machine" unique_id=1217836408]
+position = Vector2(284, 36)
+shape = SubResource("RectangleShape2D_je5ks")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1207534488]
+stream = ExtResource("9_mjdam")
+autoplay = true
+bus = &"MUSIC"
+
+[connection signal="body_entered" from="Arcade_machine" to="." method="_on_arcade_machine_body_entered"]
+[connection signal="body_exited" from="Arcade_machine" to="." method="_on_arcade_machine_body_exited"]

@@ -1,0 +1,181 @@
+[gd_scene format=3 uid="uid://brp4wpxmii4v5"]
+
+[ext_resource type="Script" uid="uid://cftgr53exdkt6" path="res://scripts/aim_test/aim_test.gd" id="1_vhlt3"]
+[ext_resource type="Texture2D" uid="uid://gfcj1t1jndme" path="res://art/Aim_test/aim_test_bg.png" id="2_apr8i"]
+[ext_resource type="FontFile" uid="uid://cs8kq6wh75gq4" path="res://art/FONTS/Not Jam Laika 11.ttf" id="3_o738x"]
+[ext_resource type="Texture2D" uid="uid://bw5efmbxvmhxl" path="res://art/Aim_test/heart.png" id="3_rujj7"]
+[ext_resource type="FontFile" uid="uid://dfm17g8evkcp1" path="res://art/FONTS/NotJamOldStyle11.ttf" id="5_co0fi"]
+
+[sub_resource type="Animation" id="Animation_rujj7"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("lost_reason:theme_override_colors/font_color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.63529414, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_2qn4m"]
+resource_name = "misfired"
+length = 2.9666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 0.8666667)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("lost_reason:theme_override_colors/font_color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.63529414, 0, 0, 0), Color(0.63529414, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_o738x"]
+resource_name = "win"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_o738x"]
+_data = {
+&"RESET": SubResource("Animation_rujj7"),
+&"misfired": SubResource("Animation_2qn4m"),
+&"win": SubResource("Animation_o738x")
+}
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wdoog"]
+texture = ExtResource("2_apr8i")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4yk06"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_o3q1u"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7it3p"]
+
+[node name="aim_test" type="Control" unique_id=1502507198]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vhlt3")
+
+[node name="death_animation_player" type="AnimationPlayer" parent="." unique_id=451599329]
+libraries/ = SubResource("AnimationLibrary_o738x")
+
+[node name="Panel" type="Panel" parent="." unique_id=997457860]
+modulate = Color(0.8089983, 0.8089983, 0.8089982, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_wdoog")
+
+[node name="target_count" type="Label" parent="." unique_id=1290920050]
+layout_mode = 0
+offset_left = 503.0
+offset_top = 30.0
+offset_right = 536.0
+offset_bottom = 44.0
+theme_override_fonts/font = ExtResource("3_o738x")
+theme_override_font_sizes/font_size = 34
+
+[node name="heart_sprite" type="Sprite2D" parent="." unique_id=1511123931]
+position = Vector2(49, 108)
+scale = Vector2(2, 2)
+texture = ExtResource("3_rujj7")
+
+[node name="hearts_left" type="Label" parent="." unique_id=1088327870]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 88.0
+offset_right = 70.0
+offset_bottom = 132.00006
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_o738x")
+theme_override_font_sizes/font_size = 17
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1935222737]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0)
+
+[node name="lost_reason" type="Label" parent="." unique_id=850331075]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -130.5
+offset_top = -43.5
+offset_right = 130.5
+offset_bottom = 43.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.63529414, 0, 0, 0)
+theme_override_fonts/font = ExtResource("5_co0fi")
+theme_override_font_sizes/font_size = 63
+text = "YOU LOST
+ "
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MASSIVE_button" type="Button" parent="." unique_id=1458824294]
+layout_mode = 0
+offset_right = 1278.0
+offset_bottom = 721.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_4yk06")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_o3q1u")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_7it3p")
+
+[node name="Label" type="Label" parent="." unique_id=2026033849]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 200.0
+offset_right = 1332.0
+offset_bottom = 453.0
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_o738x")
+theme_override_font_sizes/font_size = 229
+text = "YOU WON"
+
+[connection signal="pressed" from="MASSIVE_button" to="." method="_on_massive_button_pressed"]

@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://dqqs3hgavy5s5"]
+
+[ext_resource type="Texture2D" uid="uid://0xq7w5l73mvr" path="res://art/FINAL_SHOOTOUT/good_ending.png" id="1_txmaj"]
+[ext_resource type="Script" uid="uid://ca5hkqiu8lhy8" path="res://scripts/good_ending.gd" id="2_qh0b6"]
+[ext_resource type="AudioStream" uid="uid://dggl66oinn70l" path="res://art/music/horror_music.ogg" id="3_guyk6"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qh3yc"]
+texture = ExtResource("1_txmaj")
+
+[sub_resource type="Animation" id="Animation_txmaj"]
+resource_name = "GUD_ENDING"
+length = 9.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(3, 6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ColorRect2:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(6, 9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_qh0b6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ColorRect2:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_guyk6"]
+_data = {
+&"GUD_ENDING": SubResource("Animation_txmaj"),
+&"RESET": SubResource("Animation_qh0b6")
+}
+
+[node name="good_ending" type="Panel" unique_id=539144331]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_qh3yc")
+script = ExtResource("2_qh0b6")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=84688178]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 256.0
+offset_right = 1276.0
+offset_bottom = 716.0
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=283384884]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 512.0
+offset_right = 1276.0
+offset_bottom = 716.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=895590418]
+libraries/ = SubResource("AnimationLibrary_guyk6")
+autoplay = &"GUD_ENDING"
+
+[node name="background" type="AudioStreamPlayer" parent="." unique_id=1784128584]
+stream = ExtResource("3_guyk6")
+volume_db = -10.0
+bus = &"MUSIC"
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

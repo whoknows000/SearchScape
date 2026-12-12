@@ -1,0 +1,224 @@
+[gd_scene format=3 uid="uid://dih4qxw4raqb3"]
+
+[ext_resource type="Script" uid="uid://dbsdiwwlag1q5" path="res://scripts/player_top_down.gd" id="1_d81os"]
+[ext_resource type="Texture2D" uid="uid://cjxyrq8wfshje" path="res://art/characters/mc_up_down-Sheet.png" id="1_nqnc3"]
+[ext_resource type="Texture2D" uid="uid://do317igvq5vwy" path="res://art/torch_light.png" id="3_pg4pe"]
+[ext_resource type="AudioStream" uid="uid://3tq5t4orsk2a" path="res://art/sfx/walk on wood.ogg" id="4_vdmty"]
+[ext_resource type="FontFile" uid="uid://dfm17g8evkcp1" path="res://art/FONTS/NotJamOldStyle11.ttf" id="5_et54c"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d81os"]
+atlas = ExtResource("1_nqnc3")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pg4pe"]
+atlas = ExtResource("1_nqnc3")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vdmty"]
+atlas = ExtResource("1_nqnc3")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qh3yc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d81os")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pg4pe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vdmty")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 5.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_pg4pe"]
+offsets = PackedFloat32Array(0, 0.06944445, 0.071428575)
+colors = PackedColorArray(1, 1, 1, 1, 0.09708738, 0.09708738, 0.09708738, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_5nccd"]
+gradient = SubResource("Gradient_pg4pe")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5nccd"]
+size = Vector2(10, 9)
+
+[sub_resource type="Animation" id="Animation_vdmty"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("sprite_top/LIGHT/PointLight2D:energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("sprite_top/LIGHT/torch:energy")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [3.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ColorRect:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Label:theme_override_colors/font_color")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_et54c"]
+resource_name = "death_screen"
+length = 2.5000000000000004
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("sprite_top/LIGHT/PointLight2D:energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("sprite_top/LIGHT/torch:energy")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [3.0, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ColorRect:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Label:theme_override_colors/font_color")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.5, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 0, 0, 0), Color(1, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_u5ewv"]
+_data = {
+&"RESET": SubResource("Animation_vdmty"),
+&"death_screen": SubResource("Animation_et54c")
+}
+
+[node name="player_top_down" type="CharacterBody2D" unique_id=1770079805]
+collision_layer = 2
+motion_mode = 1
+script = ExtResource("1_d81os")
+
+[node name="sprite_top" type="AnimatedSprite2D" parent="." unique_id=250970000]
+modulate = Color(0.556953, 0.556953, 0.556953, 1)
+sprite_frames = SubResource("SpriteFrames_qh3yc")
+animation = &"idle"
+frame_progress = 0.25365296
+
+[node name="LIGHT" type="Node2D" parent="sprite_top" unique_id=1982995702]
+
+[node name="PointLight2D" type="PointLight2D" parent="sprite_top/LIGHT" unique_id=1654262564]
+color = Color(1, 1, 0, 1)
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_5nccd")
+texture_scale = 4.0
+
+[node name="torch" type="PointLight2D" parent="sprite_top/LIGHT" unique_id=899838371]
+z_index = 47
+position = Vector2(2, 0)
+rotation = -1.5707963
+scale = Vector2(0.063, -0.08)
+color = Color(1, 1, 0, 1)
+energy = 3.0
+shadow_enabled = true
+texture = ExtResource("3_pg4pe")
+offset = Vector2(1200, 0)
+texture_scale = 4.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=493601530]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_5nccd")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=196113777]
+stream = ExtResource("4_vdmty")
+bus = &"SFX"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=263664550]
+libraries/ = SubResource("AnimationLibrary_u5ewv")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=665545598]
+modulate = Color(1, 1, 1, 0)
+offset_left = -339.0
+offset_top = -363.0
+offset_right = -299.0
+offset_bottom = -323.0
+scale = Vector2(17.525, 17.525)
+color = Color(0.12955844, 0.12955847, 0.12955844, 1)
+
+[node name="Label" type="Label" parent="." unique_id=1134956757]
+offset_left = -35.0
+offset_top = -32.0
+offset_right = 37.0
+offset_bottom = -9.0
+theme_override_colors/font_color = Color(1, 0, 0, 0)
+theme_override_fonts/font = ExtResource("5_et54c")
+text = "You ded.."
+horizontal_alignment = 1
+vertical_alignment = 1

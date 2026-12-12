@@ -1,0 +1,165 @@
+[gd_scene format=3 uid="uid://wvy4ahyc8xkq"]
+
+[ext_resource type="Script" uid="uid://dl6n4a8lk7yka" path="res://scripts/chest_lock.gd" id="1_bundy"]
+[ext_resource type="Texture2D" uid="uid://h1ifd7lo0ruk" path="res://art/chest_slots.png" id="1_qktgg"]
+[ext_resource type="Texture2D" uid="uid://b2afyordk6eb" path="res://art/CHEST_SPRITES/RED_BUTTON.png" id="2_un51r"]
+[ext_resource type="Texture2D" uid="uid://dtjtvcj1elv23" path="res://art/CHEST_SPRITES/triangle_button.png" id="4_b7y30"]
+[ext_resource type="Texture2D" uid="uid://efr4wn7agxc5" path="res://art/CHEST_SPRITES/TRIANGLE_BUTTON.png" id="5_jsqej"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bundy"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_y1cj8"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_b7y30"]
+
+[node name="chest_lock" type="Node2D" unique_id=1845191934]
+script = ExtResource("1_bundy")
+
+[node name="chest_background" type="Sprite2D" parent="." unique_id=1627539713]
+position = Vector2(641, 360)
+scale = Vector2(11.455, 12.89)
+texture = ExtResource("1_qktgg")
+
+[node name="red_button" type="Button" parent="." unique_id=852940756]
+offset_left = 914.99994
+offset_top = 204.99998
+offset_right = 938.99994
+offset_bottom = 228.99998
+scale = Vector2(7.8, 8.555)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_bundy")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_y1cj8")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_b7y30")
+icon_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="red_button" unique_id=331319510]
+position = Vector2(11.923, 12.159)
+scale = Vector2(1.49, 1.53)
+texture = ExtResource("2_un51r")
+
+[node name="Dials" type="Node2D" parent="." unique_id=88205602]
+
+[node name="go_up_1" type="TextureButton" parent="Dials" unique_id=379242779]
+offset_left = 191.0
+offset_top = 31.0
+offset_right = 207.0
+offset_bottom = 47.0
+scale = Vector2(10, 10)
+texture_normal = ExtResource("4_b7y30")
+texture_pressed = ExtResource("5_jsqej")
+
+[node name="go_up_2" type="TextureButton" parent="Dials" unique_id=74388193]
+offset_left = 378.0
+offset_top = 31.0
+offset_right = 394.0
+offset_bottom = 47.0
+scale = Vector2(10, 10)
+texture_normal = ExtResource("4_b7y30")
+texture_pressed = ExtResource("5_jsqej")
+
+[node name="go_up_3" type="TextureButton" parent="Dials" unique_id=1355805910]
+offset_left = 558.00006
+offset_top = 31.0
+offset_right = 574.00006
+offset_bottom = 47.0
+scale = Vector2(10, 10)
+texture_normal = ExtResource("4_b7y30")
+texture_pressed = ExtResource("5_jsqej")
+
+[node name="go_up_4" type="TextureButton" parent="Dials" unique_id=311753768]
+offset_left = 735.0
+offset_top = 31.000002
+offset_right = 751.0
+offset_bottom = 47.0
+scale = Vector2(10, 10)
+texture_normal = ExtResource("4_b7y30")
+texture_pressed = ExtResource("5_jsqej")
+
+[node name="go_down_1" type="TextureButton" parent="Dials" unique_id=1452834647]
+offset_left = 344.0
+offset_top = 586.00006
+offset_right = 360.0
+offset_bottom = 602.00006
+rotation = 3.1415927
+scale = Vector2(10, 10)
+texture_normal = ExtResource("4_b7y30")
+texture_pressed = ExtResource("5_jsqej")
+
+[node name="go_down_2" type="TextureButton" parent="Dials" unique_id=1084886924]
+offset_left = 535.99994
+offset_top = 585.0
+offset_right = 551.99994
+offset_bottom = 601.0
+rotation = 3.1415927
+scale = Vector2(10, 10)
+texture_normal = ExtResource("4_b7y30")
+texture_pressed = ExtResource("5_jsqej")
+
+[node name="go_down_3" type="TextureButton" parent="Dials" unique_id=990287863]
+offset_left = 718.0
+offset_top = 585.0
+offset_right = 734.0
+offset_bottom = 601.0
+rotation = 3.1415927
+scale = Vector2(10, 10)
+texture_normal = ExtResource("4_b7y30")
+texture_pressed = ExtResource("5_jsqej")
+
+[node name="go_down_4" type="TextureButton" parent="Dials" unique_id=1853136873]
+offset_left = 897.99994
+offset_top = 586.0
+offset_right = 913.99994
+offset_bottom = 602.0
+rotation = 3.1415927
+scale = Vector2(10, 10)
+texture_normal = ExtResource("4_b7y30")
+texture_pressed = ExtResource("5_jsqej")
+
+[node name="slot_1" type="Label" parent="." unique_id=1207049043]
+offset_left = 237.0
+offset_top = 281.0
+offset_right = 277.0
+offset_bottom = 304.0
+
+[node name="slot_2" type="Label" parent="." unique_id=433991392]
+offset_left = 429.0
+offset_top = 224.0
+offset_right = 469.0
+offset_bottom = 247.0
+
+[node name="slot_3" type="Label" parent="." unique_id=427469543]
+offset_left = 625.0
+offset_top = 299.0
+offset_right = 665.0
+offset_bottom = 322.0
+
+[node name="slot_4" type="Label" parent="." unique_id=1314247126]
+offset_left = 837.0
+offset_top = 314.0
+offset_right = 877.0
+offset_bottom = 337.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1328209268]
+position = Vector2(269, 304)
+scale = Vector2(7, 7)
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=959909269]
+position = Vector2(446.99997, 311.00003)
+scale = Vector2(7, 7)
+
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=2036540961]
+position = Vector2(633, 309)
+scale = Vector2(7, 7)
+
+[node name="Sprite2D4" type="Sprite2D" parent="." unique_id=409086111]
+position = Vector2(824, 308)
+scale = Vector2(7, 7)
+
+[connection signal="pressed" from="red_button" to="." method="_on_red_button_pressed"]
+[connection signal="pressed" from="Dials/go_up_1" to="." method="_on_go_up_1_pressed"]
+[connection signal="pressed" from="Dials/go_up_2" to="." method="_on_go_up_2_pressed"]
+[connection signal="pressed" from="Dials/go_up_3" to="." method="_on_go_up_3_pressed"]
+[connection signal="pressed" from="Dials/go_up_4" to="." method="_on_go_up_4_pressed"]
+[connection signal="pressed" from="Dials/go_down_1" to="." method="_on_go_down_1_pressed"]
+[connection signal="pressed" from="Dials/go_down_2" to="." method="_on_go_down_2_pressed"]
+[connection signal="pressed" from="Dials/go_down_3" to="." method="_on_go_down_3_pressed"]
+[connection signal="pressed" from="Dials/go_down_4" to="." method="_on_go_down_4_pressed"]

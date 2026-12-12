@@ -1,0 +1,308 @@
+[gd_scene format=3 uid="uid://dvxjmxuo6l77f"]
+
+[ext_resource type="Script" uid="uid://r4fn3tu54g8k" path="res://scripts/main_screen.gd" id="1_7fvvs"]
+[ext_resource type="Texture2D" uid="uid://bhcidp8rpudoa" path="res://art/MAIN_SCREEN_OVERLAY.png" id="2_lushf"]
+[ext_resource type="FontFile" uid="uid://cs8kq6wh75gq4" path="res://art/FONTS/Not Jam Laika 11.ttf" id="3_aum10"]
+[ext_resource type="AudioStream" uid="uid://b8i0jnxoc17te" path="res://art/music/main_screen.ogg" id="5_w87pm"]
+[ext_resource type="Script" uid="uid://dmbao10vt726u" path="res://scripts/sfx_slider.gd" id="6_4takm"]
+[ext_resource type="AudioStream" uid="uid://crrixo05p2wr3" path="res://art/sfx/506054__mellau__button-click-1.wav" id="6_a46j4"]
+[ext_resource type="Texture2D" uid="uid://bjwcyp8gjx60u" path="res://art/logo.png" id="7_4takm"]
+[ext_resource type="Texture2D" uid="uid://bekotc8klm3y8" path="res://art/BASEMENT/lantern.png" id="7_23dc1"]
+[ext_resource type="Script" uid="uid://dn823kyeuvndq" path="res://scripts/music_slider.gd" id="8_il54y"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qh3yc"]
+bg_color = Color(0.06666667, 0.07450981, 0.09019608, 1)
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_qh3yc"]
+color = Color(1, 1, 1, 1)
+thickness = 12
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_5nccd"]
+color = Color(1, 1, 1, 1)
+thickness = 12
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_yc6wt"]
+color = Color(1, 1, 1, 1)
+thickness = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kusfh"]
+bg_color = Color(0.06666667, 0.07450981, 0.09019608, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5nccd"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yc6wt"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yopre"]
+
+[node name="main_screen" type="Control" unique_id=2008684676]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7fvvs")
+
+[node name="ARCADE_OVERLAY" type="Sprite2D" parent="." unique_id=1491187323]
+z_index = 5
+position = Vector2(639.8, 359.80005)
+scale = Vector2(4.00125, 3.9977784)
+texture = ExtResource("2_lushf")
+
+[node name="panels_node" type="Control" parent="." unique_id=1521397171]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="NAME_panel" type="Panel" parent="panels_node" unique_id=1918865966]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0020001
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = -720.0
+offset_right = 1240.92
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qh3yc")
+
+[node name="LineEdit" type="LineEdit" parent="panels_node/NAME_panel" unique_id=1416230819]
+layout_mode = 0
+offset_left = 514.0
+offset_top = 253.0
+offset_right = 760.0
+offset_bottom = 337.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+alignment = 1
+
+[node name="name_deciding_label" type="Label" parent="panels_node/NAME_panel" unique_id=637918009]
+layout_mode = 0
+offset_left = 223.0
+offset_top = 377.0
+offset_right = 982.0
+offset_bottom = 492.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_aum10")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label5" type="Label" parent="panels_node/NAME_panel" unique_id=1056309218]
+layout_mode = 0
+offset_left = 363.0
+offset_top = 67.0
+offset_right = 918.0
+offset_bottom = 184.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_aum10")
+theme_override_font_sizes/font_size = 54
+text = "Enter your name"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="credits_panel" type="Panel" parent="panels_node" unique_id=1851635039]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0020001
+anchor_bottom = 1.0
+offset_top = 720.0
+offset_right = 1239.92
+offset_bottom = 1400.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qh3yc")
+
+[node name="Label4" type="Label" parent="panels_node/credits_panel" unique_id=13092950]
+layout_mode = 0
+offset_left = 90.0
+offset_top = 47.0
+offset_right = 1206.0
+offset_bottom = 479.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_aum10")
+theme_override_font_sizes/font_size = 48
+text = "THIS IS OUR SECOND GAME EVER
+Thank you for playing our game
+We had to learn a lot of mechanics
+so there maybe bugs, 
+no game breaking ones tho..
+Lowkey i just wanna get minecraft
+nonetheless thanks again for playing
+:)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MUSIC_SLIDER" type="HSlider" parent="panels_node/credits_panel" unique_id=661768580]
+z_index = 129
+layout_mode = 0
+offset_left = 224.0
+offset_top = 552.0
+offset_right = 535.0
+offset_bottom = 568.0
+theme_override_icons/grabber = ExtResource("7_23dc1")
+theme_override_icons/grabber_highlight = ExtResource("7_23dc1")
+theme_override_styles/slider = SubResource("StyleBoxLine_qh3yc")
+theme_override_styles/grabber_area = SubResource("StyleBoxLine_5nccd")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxLine_yc6wt")
+value = 1.0
+script = ExtResource("8_il54y")
+bus_name = "MUSIC"
+
+[node name="MUSIC" type="Label" parent="panels_node/credits_panel" unique_id=1742468586]
+layout_mode = 0
+offset_left = 267.0
+offset_top = 489.0
+offset_right = 493.0
+offset_bottom = 559.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_aum10")
+theme_override_font_sizes/font_size = 69
+text = "MUSIC"
+
+[node name="SFX_SLIDER" type="HSlider" parent="panels_node/credits_panel" unique_id=1742874729]
+layout_mode = 0
+offset_left = 760.0
+offset_top = 550.0
+offset_right = 1071.0
+offset_bottom = 566.0
+theme_override_icons/grabber = ExtResource("7_23dc1")
+theme_override_icons/grabber_highlight = ExtResource("7_23dc1")
+theme_override_styles/slider = SubResource("StyleBoxLine_qh3yc")
+theme_override_styles/grabber_area = SubResource("StyleBoxLine_5nccd")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxLine_yc6wt")
+value = 1.0
+script = ExtResource("6_4takm")
+bus_name = "SFX"
+
+[node name="SFX" type="Label" parent="panels_node/credits_panel" unique_id=421826253]
+layout_mode = 0
+offset_left = 844.0
+offset_top = 490.0
+offset_right = 982.0
+offset_bottom = 560.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_aum10")
+theme_override_font_sizes/font_size = 69
+text = "SFX"
+
+[node name="help_panel" type="Panel" parent="panels_node" unique_id=2124706941]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0020001
+anchor_bottom = 1.0
+offset_left = -1280.0
+offset_right = -40.08
+offset_bottom = 680.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qh3yc")
+
+[node name="Label3" type="Label" parent="panels_node/help_panel" unique_id=2001573733]
+layout_mode = 0
+offset_left = -18.0
+offset_top = 117.0
+offset_right = 1284.0
+offset_bottom = 534.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_aum10")
+theme_override_font_sizes/font_size = 56
+text = "Press esc to get to main menu
+Hold L.shift to sprint
+press e to interact
+(DONT SPAM E WHILE INTERACTING)
+(yes i am aware of the bug)
+((no i could not fix it))
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="home_panel" type="Panel" parent="panels_node" unique_id=686157357]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0020001
+anchor_bottom = 1.0
+offset_top = 1.0
+offset_right = 1239.92
+offset_bottom = 681.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kusfh")
+
+[node name="LOGO" type="Sprite2D" parent="panels_node/home_panel" unique_id=1546252699]
+position = Vector2(803, 205.00002)
+scale = Vector2(5.445, 5.445)
+texture = ExtResource("7_4takm")
+
+[node name="Label2" type="Label" parent="panels_node/home_panel" unique_id=322955585]
+layout_mode = 0
+offset_left = 722.0
+offset_top = 422.0
+offset_right = 1108.0
+offset_bottom = 539.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_aum10")
+theme_override_font_sizes/font_size = 20
+text = "- CREATED BY WK000
+ AND CATACLYSTED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="credit_und_setting_button" type="Button" parent="panels_node/home_panel" unique_id=905966280]
+layout_mode = 0
+offset_left = 110.0
+offset_top = 420.0
+offset_right = 326.0
+offset_bottom = 568.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_aum10")
+theme_override_font_sizes/font_size = 39
+theme_override_styles/normal = SubResource("StyleBoxEmpty_5nccd")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_yc6wt")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_yopre")
+text = "Settings
+and Credits"
+
+[node name="help_buttton" type="Button" parent="panels_node/home_panel" unique_id=1967618742]
+layout_mode = 0
+offset_left = 110.0
+offset_top = 240.0
+offset_right = 283.0
+offset_bottom = 347.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_aum10")
+theme_override_font_sizes/font_size = 54
+theme_override_styles/normal = SubResource("StyleBoxEmpty_5nccd")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_yc6wt")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_yopre")
+text = "HELP
+"
+
+[node name="play_button" type="Button" parent="panels_node/home_panel" unique_id=131859107]
+layout_mode = 0
+offset_left = 110.0
+offset_top = 60.0
+offset_right = 283.0
+offset_bottom = 167.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_aum10")
+theme_override_font_sizes/font_size = 54
+theme_override_styles/normal = SubResource("StyleBoxEmpty_5nccd")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_yc6wt")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_yopre")
+text = "PLAY"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=77147049]
+stream = ExtResource("5_w87pm")
+autoplay = true
+bus = &"MUSIC"
+
+[node name="button" type="AudioStreamPlayer" parent="." unique_id=643786369]
+stream = ExtResource("6_a46j4")
+bus = &"SFX"
+
+[connection signal="text_submitted" from="panels_node/NAME_panel/LineEdit" to="." method="_on_line_edit_text_submitted"]
+[connection signal="value_changed" from="panels_node/credits_panel/MUSIC_SLIDER" to="." method="_on_music_slider_value_changed"]
+[connection signal="value_changed" from="panels_node/credits_panel/SFX_SLIDER" to="." method="_on_sfx_slider_value_changed"]
+[connection signal="pressed" from="panels_node/home_panel/credit_und_setting_button" to="." method="_on_credit_und_setting_button_pressed"]
+[connection signal="pressed" from="panels_node/home_panel/help_buttton" to="." method="_on_help_buttton_pressed"]
+[connection signal="pressed" from="panels_node/home_panel/play_button" to="." method="_on_play_button_pressed"]

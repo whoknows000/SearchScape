@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://3pnp32kaqbnk"]
+
+[ext_resource type="Texture2D" uid="uid://8cwhbap6y01w" path="res://art/CRANK/crank_box.png" id="1_8ngix"]
+[ext_resource type="Script" uid="uid://b0opwjjt85m6y" path="res://scripts/crank_box.gd" id="1_jyy8a"]
+[ext_resource type="Texture2D" uid="uid://s10536x65ns5" path="res://art/CRANK/CRANK_HANDLE.png" id="2_jyy8a"]
+[ext_resource type="FontFile" uid="uid://cs8kq6wh75gq4" path="res://art/FONTS/Not Jam Laika 11.ttf" id="4_vm3kw"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qh3yc"]
+bg_color = Color(0.15, 0.15, 0.15, 0.6745098)
+
+[sub_resource type="Gradient" id="Gradient_vm3kw"]
+offsets = PackedFloat32Array(0, 0.014981274)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_qh3yc"]
+gradient = SubResource("Gradient_vm3kw")
+fill = 2
+fill_from = Vector2(0.5, 0.56)
+
+[node name="crank_box" type="Node2D" unique_id=816158353]
+z_index = 500
+scale = Vector2(0.1, 0.1)
+script = ExtResource("1_jyy8a")
+
+[node name="Panel" type="Panel" parent="." unique_id=851320674]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -3939.9995
+offset_top = -1519.9999
+offset_right = 4129.9995
+offset_bottom = 1949.9996
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qh3yc")
+
+[node name="crank_box_sprite" type="Sprite2D" parent="." unique_id=1992483620]
+position = Vector2(608, 337)
+scale = Vector2(14, 14)
+texture = ExtResource("1_8ngix")
+
+[node name="crank_handle" type="Sprite2D" parent="crank_box_sprite" unique_id=422967724]
+position = Vector2(-2.1428578, 1.9285712)
+scale = Vector2(0.595, 0.595)
+texture = ExtResource("2_jyy8a")
+offset = Vector2(9, -6)
+
+[node name="Label" type="Label" parent="." unique_id=2047321111]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -209.99998
+offset_top = 40.0
+offset_right = 1380.0
+offset_bottom = 126.0
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("4_vm3kw")
+theme_override_font_sizes/font_size = 85
+text = "Press spacebar to rotate crank"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=177313972]
+position = Vector2(605.0001, 334.9999)
+scale = Vector2(56.406246, 36.40625)
+energy = 0.5
+texture = SubResource("GradientTexture2D_qh3yc")

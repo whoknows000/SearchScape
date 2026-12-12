@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://17ffbuvsxuvg"]
+
+[ext_resource type="Script" uid="uid://56hxa5w8rl3l" path="res://scripts/almost_shootout.gd" id="1_42tbh"]
+[ext_resource type="Texture2D" uid="uid://b1omwmuibllyt" path="res://art/FINAL_SHOOTOUT/before cutscene.png" id="1_uia7o"]
+[ext_resource type="Texture2D" uid="uid://cyd2mph4hl02t" path="res://art/text_box.png" id="2_t57h8"]
+[ext_resource type="FontFile" uid="uid://dfm17g8evkcp1" path="res://art/FONTS/NotJamOldStyle11.ttf" id="4_skyrm"]
+[ext_resource type="AudioStream" uid="uid://dggl66oinn70l" path="res://art/music/horror_music.ogg" id="5_skyrm"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_42tbh"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_skyrm"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8pp6c"]
+
+[node name="ALMOST_SHOOTOUT" type="Node2D" unique_id=1128880862]
+script = ExtResource("1_42tbh")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1860686935]
+position = Vector2(640, 360)
+scale = Vector2(4, 4)
+texture = ExtResource("1_uia7o")
+
+[node name="Button" type="Button" parent="." unique_id=1656128073]
+offset_left = 200.0
+offset_top = 534.0
+offset_right = 1099.0
+offset_bottom = 666.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_42tbh")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_skyrm")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_8pp6c")
+
+[node name="Sprite2D" type="Sprite2D" parent="Button" unique_id=1465123069]
+position = Vector2(450.66, 68)
+scale = Vector2(3.1920831, 3.28)
+texture = ExtResource("2_t57h8")
+
+[node name="Label" type="Label" parent="Button" unique_id=899623657]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 9.0
+offset_right = 885.0
+offset_bottom = 126.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_skyrm")
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1691688855]
+stream = ExtResource("5_skyrm")
+volume_db = -10.0
+autoplay = true
+bus = &"MUSIC"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

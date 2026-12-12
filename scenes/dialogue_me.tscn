@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://cs6ikk777nvdg"]
+
+[ext_resource type="Script" uid="uid://cyfwxouj45tb7" path="res://scripts/dialogue_me.gd" id="1_4ghi3"]
+[ext_resource type="Texture2D" uid="uid://cyd2mph4hl02t" path="res://art/text_box.png" id="1_7slll"]
+[ext_resource type="FontFile" uid="uid://cs8kq6wh75gq4" path="res://art/FONTS/Not Jam Laika 11.ttf" id="2_a1ica"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qh3yc"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5nccd"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yc6wt"]
+
+[sub_resource type="Gradient" id="Gradient_4ghi3"]
+offsets = PackedFloat32Array(0.5730337, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_qh3yc"]
+gradient = SubResource("Gradient_4ghi3")
+fill = 2
+fill_from = Vector2(0.491453, 0.53846157)
+
+[node name="Button" type="Button" unique_id=1036248316]
+z_index = 135
+offset_right = 255.0
+offset_bottom = 47.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_qh3yc")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_5nccd")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_yc6wt")
+script = ExtResource("1_4ghi3")
+
+[node name="banner" type="Sprite2D" parent="." unique_id=1874090095]
+position = Vector2(127.75001, 23.249998)
+scale = Vector2(0.89062506, 0.9479168)
+texture = ExtResource("1_7slll")
+
+[node name="Dialogue_text" type="Label" parent="." unique_id=475031630]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 2.0
+offset_right = 254.0
+offset_bottom = 44.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_a1ica")
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=604142088]
+position = Vector2(127.5, 23)
+scale = Vector2(3.890625, 0.56250006)
+texture = SubResource("GradientTexture2D_qh3yc")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

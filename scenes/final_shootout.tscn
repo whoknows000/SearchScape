@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://bolbheqk0chu0"]
+
+[ext_resource type="Script" uid="uid://dobhtoyhxc14a" path="res://scripts/final_shootout.gd" id="1_fqbgu"]
+[ext_resource type="Texture2D" uid="uid://6vyderg2as86" path="res://art/FINAL_SHOOTOUT/shootout_underlay.png" id="1_j3m10"]
+[ext_resource type="Texture2D" uid="uid://dkextfcwc4v6n" path="res://art/FINAL_SHOOTOUT/shootout_overlay.png" id="2_fqbgu"]
+[ext_resource type="PackedScene" uid="uid://dq68uj7synhmw" path="res://scenes/custom_crosshair.tscn" id="4_iiryh"]
+[ext_resource type="FontFile" uid="uid://dfm17g8evkcp1" path="res://art/FONTS/NotJamOldStyle11.ttf" id="5_athjv"]
+[ext_resource type="AudioStream" uid="uid://bqhqky1dba2d5" path="res://art/sfx/gunshot.ogg" id="6_57ab8"]
+[ext_resource type="AudioStream" uid="uid://dggl66oinn70l" path="res://art/music/horror_music.ogg" id="7_p8yae"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_iiryh"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_athjv"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_57ab8"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_p8yae"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_g0pl8"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8jhn7"]
+
+[node name="final_shootout" type="Node2D" unique_id=156609015]
+script = ExtResource("1_fqbgu")
+
+[node name="underlay" type="Sprite2D" parent="." unique_id=432355522]
+position = Vector2(640, 360)
+scale = Vector2(4, 4)
+texture = ExtResource("1_j3m10")
+
+[node name="OVERLAY" type="Sprite2D" parent="." unique_id=1698012707]
+position = Vector2(640, 360)
+scale = Vector2(4, 4)
+texture = ExtResource("2_fqbgu")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=729801851]
+layer = 104
+
+[node name="CUSTOM_CROSSHAIR" parent="CanvasLayer" unique_id=2106897811 instance=ExtResource("4_iiryh")]
+position = Vector2(530, 160)
+
+[node name="whom_spare" type="Button" parent="." unique_id=627619131]
+offset_right = 1282.0
+offset_bottom = 724.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_iiryh")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_athjv")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_57ab8")
+
+[node name="whom_shoot" type="Button" parent="." unique_id=1015267597]
+offset_left = 440.0
+offset_top = 20.0
+offset_right = 620.0
+offset_bottom = 270.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_p8yae")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_g0pl8")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_8jhn7")
+
+[node name="Label" type="Label" parent="." unique_id=45136265]
+offset_left = 929.0
+offset_top = 511.0
+offset_right = 969.0
+offset_bottom = 599.0
+theme_override_colors/font_color = Color(0.7496352, 0.8431099, 1.1551381e-06, 1)
+theme_override_fonts/font = ExtResource("5_athjv")
+theme_override_font_sizes/font_size = 50
+
+[node name="gunshot" type="AudioStreamPlayer" parent="." unique_id=2132196449]
+stream = ExtResource("6_57ab8")
+volume_db = -10.0
+bus = &"SFX"
+
+[node name="background" type="AudioStreamPlayer" parent="." unique_id=372330511]
+stream = ExtResource("7_p8yae")
+bus = &"MUSIC"
+
+[connection signal="pressed" from="whom_spare" to="." method="_on_whom_spare_pressed"]
+[connection signal="pressed" from="whom_shoot" to="." method="_on_whom_shoot_pressed"]

@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://drsmfbinei5gv"]
+
+[ext_resource type="Script" uid="uid://cb77eovnet3o6" path="res://scripts/crank_counter.gd" id="1_nbgic"]
+[ext_resource type="Texture2D" uid="uid://bcqj1db82bd48" path="res://art/CRANK/crank_coin.png" id="1_ooy8h"]
+[ext_resource type="FontFile" uid="uid://dfm17g8evkcp1" path="res://art/FONTS/NotJamOldStyle11.ttf" id="3_nbgic"]
+
+[node name="crank_counter" type="Control" unique_id=1662166207]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(0.5, 0.5)
+script = ExtResource("1_nbgic")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2136398032]
+position = Vector2(16.945, -5.98)
+scale = Vector2(1.36, 1.36)
+texture = ExtResource("1_ooy8h")
+
+[node name="Label" type="Label" parent="." unique_id=1345803573]
+layout_mode = 0
+offset_left = 30.0
+offset_top = -20.0
+offset_right = 105.0
+offset_bottom = 20.0
+theme_override_fonts/font = ExtResource("3_nbgic")
+theme_override_font_sizes/font_size = 36
+text = "0/11"
+horizontal_alignment = 1
+vertical_alignment = 1

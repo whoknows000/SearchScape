@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://c74johooadd4x"]
+
+[ext_resource type="PackedScene" uid="uid://dih4qxw4raqb3" path="res://scenes/player_top_down.tscn" id="1_p2hv4"]
+[ext_resource type="FontFile" uid="uid://dfm17g8evkcp1" path="res://art/FONTS/NotJamOldStyle11.ttf" id="2_j4rfr"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5nccd"]
+bg_color = Color(0.10708857, 0.10896476, 0.09770691, 1)
+
+[sub_resource type="Gradient" id="Gradient_j4rfr"]
+offsets = PackedFloat32Array(0.9737828, 0.9962547, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.13207543, 0.13207543, 0.13207543, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_5nccd"]
+gradient = SubResource("Gradient_j4rfr")
+width = 300
+height = 300
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Animation" id="Animation_jevyo"]
+resource_name = "DEATH"
+length = 2.0
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2sg14"]
+_data = {
+&"DEATH": SubResource("Animation_jevyo")
+}
+
+[node name="TEST_DEATH_SCREEN" type="Node2D" unique_id=1757924409]
+
+[node name="Panel" type="Panel" parent="." unique_id=2013750315]
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(18.58, 18.58)
+theme_override_styles/panel = SubResource("StyleBoxFlat_5nccd")
+
+[node name="player_top_down" parent="." unique_id=1770079805 instance=ExtResource("1_p2hv4")]
+position = Vector2(257, 218)
+
+[node name="Camera2D" type="Camera2D" parent="player_top_down" unique_id=1309496605]
+zoom = Vector2(2.995, 2.995)
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1283450764]
+position = Vector2(256, 220)
+energy = 16.0
+texture = SubResource("GradientTexture2D_5nccd")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=869110582]
+libraries/ = SubResource("AnimationLibrary_2sg14")
+
+[node name="Label" type="Label" parent="." unique_id=402050507]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_fonts/font = ExtResource("2_j4rfr")
+text = "you ded :("

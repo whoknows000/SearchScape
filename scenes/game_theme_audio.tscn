@@ -1,0 +1,4 @@
+[gd_scene format=3 uid="uid://dxdnmn3eypmb5"]
+
+[node name="Game_theme_audio" type="AudioStreamPlayer" unique_id=1007135217]
+autoplay = true

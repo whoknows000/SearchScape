@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://cqp816krjjmrn"]
+
+[ext_resource type="Texture2D" uid="uid://dxeow646w7uhg" path="res://art/Aim_test/bubble.png" id="1_5ly8a"]
+[ext_resource type="Script" uid="uid://fascubx1utjo" path="res://scripts/aim_test/shoot_target.gd" id="2_5ly8a"]
+[ext_resource type="Texture2D" uid="uid://cliyehyjn341d" path="res://art/Aim_test/bubble-Sheet.png" id="3_oi5m1"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yc6wt"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yopre"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_je5ks"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pv767"]
+atlas = ExtResource("1_5ly8a")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oi5m1"]
+atlas = ExtResource("1_5ly8a")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_na4bn"]
+atlas = ExtResource("3_oi5m1")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vcgui"]
+atlas = ExtResource("3_oi5m1")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v2n4e"]
+atlas = ExtResource("3_oi5m1")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5nccd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pv767")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oi5m1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_na4bn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vcgui")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v2n4e")
+}],
+"loop": 0,
+"name": &"pops",
+"speed": 10.0
+}]
+
+[node name="shoot_target" type="Button" unique_id=42563218]
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(1.44, 1.44)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_yc6wt")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_yopre")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_je5ks")
+script = ExtResource("2_5ly8a")
+
+[node name="visibility target" type="Timer" parent="." unique_id=1988770231]
+wait_time = 2.0
+one_shot = true
+autostart = true
+
+[node name="bubble_sprite" type="AnimatedSprite2D" parent="." unique_id=423426468]
+position = Vector2(19.444445, 18.055553)
+scale = Vector2(1.4322917, 1.4756943)
+sprite_frames = SubResource("SpriteFrames_5nccd")
+animation = &"pops"
+frame_progress = 0.745841
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]
+[connection signal="timeout" from="visibility target" to="." method="_on_visibility_target_timeout"]

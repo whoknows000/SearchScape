@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://8wyv8y8q2ogk"]
+
+[ext_resource type="Script" uid="uid://dca5xpluh1bqf" path="res://scripts/crank_coin.gd" id="1_2v1eh"]
+[ext_resource type="Texture2D" uid="uid://bcqj1db82bd48" path="res://art/CRANK/crank_coin.png" id="2_c5foc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5nccd"]
+size = Vector2(18, 15)
+
+[node name="crank_coin" type="Area2D" unique_id=1284842124]
+scale = Vector2(0.5, 0.5)
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("1_2v1eh")
+
+[node name="CRANK_SPRITE" type="Sprite2D" parent="." unique_id=1319578375]
+texture = ExtResource("2_c5foc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=820091711]
+position = Vector2(-1, 2.5)
+shape = SubResource("RectangleShape2D_5nccd")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=2081724556]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

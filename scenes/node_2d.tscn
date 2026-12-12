@@ -1,0 +1,4 @@
+[gd_scene format=3 uid="uid://bx7ycg2md1rth"]
+
+[node name="Sprite2D" type="Sprite2D" unique_id=680807677]
+scale = Vector2(3, 3)

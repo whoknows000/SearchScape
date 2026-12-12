@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dq68uj7synhmw"]
+
+[ext_resource type="Texture2D" uid="uid://b56ht1vi2ev2d" path="res://art/FINAL_SHOOTOUT/CROSSHAIR.png" id="1_aq38u"]
+[ext_resource type="Script" uid="uid://cx0fwhmbf7hy7" path="res://scripts/custom_crosshair.gd" id="2_1sdts"]
+
+[node name="CUSTOM_CROSSHAIR" type="Sprite2D" unique_id=2106897811]
+scale = Vector2(3, 3)
+texture = ExtResource("1_aq38u")
+script = ExtResource("2_1sdts")
